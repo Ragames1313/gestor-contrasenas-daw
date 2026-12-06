@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pass Saver | Datos del sitio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/form.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">🔐</span>
+      <span>Pass Saver</span>
+    </a>
+    <span class="topbar-caption">Gestión de credenciales</span>
+  </header>
+
+  <main class="form-page">
+    <a id="back-link" class="back-link" href="index.html">← Volver a categorías</a>
+
+    <section class="form-card panel">
+      <div class="form-heading">
+        <p class="eyebrow">CREDENCIAL</p>
+        <h1 id="form-title">Añadir un sitio</h1>
+        <p id="form-subtitle" class="muted">Introduce los datos del sitio web.</p>
+      </div>
+
+      <div id="form-notice" class="notice" role="status" aria-live="polite"></div>
+
+      <form id="site-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field span-2">
+            <label class="field-label" for="site-name">Nombre del sitio *</label>
+            <input id="site-name" class="text-input" name="name" type="text"
+                   minlength="2" maxlength="80" data-minlength="2"
+                   data-maxlength="80" required placeholder="Ej. Google">
+            <small class="field-error" data-error-for="site-name"></small>
+          </div>
+
+          <div class="form-field span-2">
+            <label class="field-label" for="site-url">URL</label>
+            <input id="site-url" class="text-input" name="url" type="text"
+                   maxlength="2048" data-maxlength="2048"
+                   placeholder="https://www.ejemplo.com">
+            <small class="field-error" data-error-for="site-url"></small>
+          </div>
+
+          <div class="form-field span-2">
+            <label class="field-label" for="site-user">Usuario *</label>
+            <input id="site-user" class="text-input" name="user" type="text"
+                   minlength="2" maxlength="60" data-minlength="2"
+                   data-maxlength="60" required placeholder="Tu nombre de usuario">
+            <small class="field-error" data-error-for="site-user"></small>
+          </div>
+
+          <div class="form-field span-2">
+            <label class="field-label" for="site-password">Contraseña *</label>
+            <div class="password-row">
+              <input id="site-password" class="text-input" name="password"
+                     type="password" minlength="8" maxlength="128"
+                     data-minlength="8" data-maxlength="128"
+                     required placeholder="Mínimo 8 caracteres">
+              <button id="toggle-password" class="button secondary" type="button">Mostrar</button>
+              <button id="generate-password" class="button generate" type="button">⚡ Generar</button>
+            </div>
+            <small class="field-error" data-error-for="site-password"></small>
+            <small class="field-hint">El generador crea una contraseña de 16 caracteres.</small>
+          </div>
+
+          <div class="form-field span-2">
+            <label class="field-label" for="site-description">Descripción</label>
+            <textarea id="site-description" class="text-input textarea" name="description"
+                      maxlength="500" data-maxlength="500" rows="4"
+                      placeholder="Notas opcionales sobre esta cuenta..."></textarea>
+            <small class="field-error" data-error-for="site-description"></small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="cancel-button" class="button danger" type="button">Cancelar</button>
+          <button class="button primary" type="submit">Guardar sitio</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">Pass Saver · Práctica de Desarrollo Web en Entorno Cliente</footer>
+</body>
+</html>

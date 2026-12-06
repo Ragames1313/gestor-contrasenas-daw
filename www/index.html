@@ -1,29 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Pass Saver | Gestor de contraseñas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <main>
-    <ul></ul>
-  </main>
-  <script>
-    let drawData = (data) => {
-      data.forEach(category => {
-        let parent = document.getElementsByTagName('ul')[0]
-        let child = document.createElement('li')
-        // child.innerText = JSON.stringify(category)
-        child.innerText = category.name
-        parent.appendChild(child)
-      })
-    }
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">🔐</span>
+      <span>Pass Saver</span>
+    </a>
+    <span class="topbar-caption">Tu espacio de credenciales</span>
+  </header>
 
-    fetch("http://localhost:3000/categories")
-      .then(res => res.json())
-      .then(data => drawData(data))
-  </script>
+  <main class="layout">
+    <aside class="sidebar panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">ORGANIZACIÓN</p>
+          <h1>Categorías</h1>
+        </div>
+        <span class="heading-icon">▦</span>
+      </div>
+
+      <label class="field-label" for="category-search">Buscar categoría</label>
+      <input id="category-search" class="text-input" type="search"
+             placeholder="Ej. Trabajo, personal...">
+
+      <ul id="category-list" class="category-list" aria-label="Lista de categorías">
+        <li class="muted">Cargando categorías...</li>
+      </ul>
+
+      <div class="add-category-box">
+        <h2>Añadir categoría</h2>
+        <form id="category-form" novalidate>
+          <label class="field-label" for="category-name">Nombre *</label>
+          <input id="category-name" class="text-input" type="text"
+                 minlength="2" maxlength="40" required
+                 placeholder="Ej. Personal">
+          <small id="category-name-error" class="field-error"></small>
+
+          <label class="field-label" for="category-icon">Icono</label>
+          <select id="category-icon" class="text-input">
+            <option value="🔐">🔐 Seguridad</option>
+            <option value="💼">💼 Trabajo</option>
+            <option value="🏠">🏠 Personal</option>
+            <option value="📧">📧 Correo</option>
+            <option value="🎮">🎮 Juegos</option>
+            <option value="🛒">🛒 Compras</option>
+            <option value="🏦">🏦 Finanzas</option>
+            <option value="🌐">🌐 Internet</option>
+            <option value="📚">📚 Estudios</option>
+          </select>
+          <button class="button primary full-width" type="submit">+ Crear categoría</button>
+        </form>
+      </div>
+    </aside>
+
+    <section class="content panel">
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+      <div class="content-heading">
+        <div>
+          <p class="eyebrow">TUS CREDENCIALES</p>
+          <h1 id="selected-category-title">Selecciona una categoría</h1>
+          <p id="selected-category-subtitle" class="muted">Elige una categoría para consultar sus sitios.</p>
+        </div>
+        <button id="add-site-button" class="button primary" type="button" disabled>
+          + Añadir sitio
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label class="field-label" for="sites-search">Buscar sitios</label>
+          <input id="sites-search" class="text-input" type="search"
+                 placeholder="Buscar por nombre, URL o usuario..." disabled>
+        </div>
+        <span id="site-count" class="count-label">0 sitios</span>
+      </div>
+
+      <div id="sites-empty" class="empty-state">
+        <span class="empty-icon">🗂️</span>
+        <h2>No hay sitios que mostrar</h2>
+        <p>Selecciona una categoría o añade tu primera credencial.</p>
+      </div>
+
+      <div class="table-wrap" id="sites-table-wrap">
+        <table class="sites-table">
+          <thead>
+            <tr>
+              <th>Sitio</th>
+              <th>Usuario</th>
+              <th>Creado</th>
+              <th>Abrir</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="sites-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Pass Saver · Práctica de Desarrollo Web en Entorno Cliente</footer>
 </body>
 </html>
